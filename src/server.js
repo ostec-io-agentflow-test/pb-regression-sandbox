@@ -14,6 +14,9 @@ export function handler(req, res) {
     req.on('end', () => send(res, 201, addTodo(JSON.parse(body || '{}').title)));
     return;
   }
+  if (req.method === 'GET' && url.pathname === '/health') {
+    return send(res, 200, { status: 'ok' });
+  }
   send(res, 404, { error: 'not found' });
 }
 
