@@ -1,0 +1,2 @@
+# .git stays in the context on purpose: the Dockerfile reads the built commit from .git/HEAD.
+node_modules
