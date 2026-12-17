@@ -1,0 +1,12 @@
+# The DEV compose project PB's deploy target pbreg-sandbox-dev drives (APB-4707/APB-4709).
+# The service name is the Test B project id, because the conveyor names a release member's
+# service after its catalogue id, which is the parcel's project id.
+# PB swaps the image; SANDBOX_TAG in the env file names the merged commit's image.
+name: pbreg-sandbox-dev
+services:
+  proj-5fa689fe-6927-4b5d-a6fb-862698c93df1:
+    image: registry:5000/ostec-io-agentflow-test/pb-regression-sandbox:${SANDBOX_TAG:-unset}
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18707:3000"

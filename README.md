@@ -11,3 +11,7 @@ Agents push branches here, and each regression run resets it. **Do not depend on
 npm test     # node --test, no dependencies
 npm start    # http://localhost:3000/todos
 ```
+
+## DEV deploy (APB-4707)
+
+`Dockerfile` builds the app; `GET /health` answers ok and `GET /build` reports the commit the image was built from. PB DEV's deploy target `pbreg-sandbox-dev` (Test B) runs `deploy/compose.yaml` as an isolated compose project on DA-BEAST, on 127.0.0.1:18707.
